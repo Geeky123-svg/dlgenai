@@ -3,7 +3,7 @@ import torch
 import json
 from huggingface_hub import hf_hub_download
 
-REPO_ID = "/23f2000239/mcq-transformer-scratch"
+REPO_ID = "23f2000239/mcq-transformer-scratch"
 
 @st.cache_resource
 def load_model():

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h2>MCQ Solver</h2>
+  <input id="prompt" placeholder="Question"><br>
+  <input id="a" placeholder="Option A"><br>
+  <input id="b" placeholder="Option B"><br>
+  <input id="c" placeholder="Option C"><br>
+  <input id="d" placeholder="Option D"><br>
+  <input id="e" placeholder="Option E"><br>
+  <button onclick="predict()">Predict</button>
+  <pre id="result"></pre>
+
+  <script>
+    async function predict() {
+      const res = await fetch("https://YOUR-RENDER-URL.onrender.com/predict", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+          prompt: document.getElementById("prompt").value,
+          options: ["a","b","c","d","e"].map(id => document.getElementById(id).value)
+        })
+      });
+      const data = await res.json();
+      document.getElementById("result").textContent = JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>
